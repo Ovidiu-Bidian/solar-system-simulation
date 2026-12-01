@@ -65,10 +65,12 @@ The simulation is built on a few principles, defined by Ovidiu Bidian in 2026 an
   the camera walks around the body, and the sky then turns on the screen as the automatic view turns. The moves never
   turn what is seen faster than 30 degrees per second; the turns of the picture (north up / south up, switching the
   pan) are made at 90 degrees per second, always one way.
-- **One camera move** for Home and for every change of view or of celestial body: the path is worked out first, then
-  the speeds. The camera leaves a body slowly, crosses the distance in between fast and comes to the new body slowly;
-  the move starts from rest, is fastest in the middle and ends at rest, in 2 to 4 seconds by its length, the view
-  turning to the new one all along the way, so the bodies drift on the screen at both ends.
+- **One camera move** for Home and for every change of view of the same body: the path first, then the speeds, in 2 to
+  4 seconds, from rest to rest, the view turning to the new one all along the way.
+- **The way to another body** is a travel in space: the camera goes with the body it leaves and comes slowly behind it
+  on its orbit, crosses the distance in between fast on a smooth curve, and arrives going with the new body; the time
+  runs all along, the bodies drift on the screen, and the user only watches (3 to 8 seconds by the length; between the
+  Earth and the Moon 2 seconds).
 - **All the views** are built on these principles: the pole view first, then the tilted meridian view, with the same
   keys for the same jobs in every view (for example W/S tilt the camera's circle and E/C walk on it, in the pole view and
   in the tilted meridian view, and A/D move the camera on its parallel in both); at an M angle of 90 degrees the tilted
@@ -197,14 +199,17 @@ or download the whole simulation (on GitHub: Code -> Download ZIP, or the zip of
 - in the Sun locked view of the Earth or of the Moon, near it, the eclipses come by themselves (see "Eclipses of the
   Sun and of the Moon");
 - the Home key, and every choice of a celestial body or a view in the menu, bring the camera to the view's Home
-  position in one smooth move of 2 to 4 seconds (see "One camera move" above);
+  position in one smooth move of 2 to 4 seconds, or on the way to another body (see above);
 - Help → Controls lists the keys and the mouse controls of the current camera mode.
 
 ## Requirements
 
 The simulation was built from written requirements, kept in this repository and updated with every version:
-- `Requirements/requirements_EN.req.txt`: English
-- `Requirements/specificatii_simulare_RO.req.txt`: Romanian, mirrored line by line
+- `Requirements/requirements_EN.req.txt` (as a page: `Requirements/requirements_EN.html`): English
+- `Requirements/specificatii_simulare_RO.req.txt` (as a page: `Requirements/specificatii_simulare_RO.html`): Romanian,
+  mirrored line by line
+
+The pages' links to the architecture and to the tests are not part of this repository.
 
 The versions are the git tags: `v_X` for the simulation and `specs_v_X` for the requirements at the same level. Each
 tag carries the list of its changes.
